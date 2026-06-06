@@ -10,8 +10,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
+        body: ['Scheherazade New', 'serif'],
+        headline: ['Amiri', 'serif'],
         code: ['monospace'],
       },
       colors: {
@@ -48,6 +48,17 @@ export default {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
+        gold: {
+          DEFAULT: '#F7D47A',
+          light: '#FCEAB2',
+          dim: '#8A6F20',
+        },
+        teal: {
+          vibrant: '#2ECFAA',
+        },
+        terracotta: {
+          DEFAULT: '#99593D',
+        },
         chart: {
           '1': 'hsl(var(--chart-1))',
           '2': 'hsl(var(--chart-2))',
@@ -88,10 +99,25 @@ export default {
             height: '0',
           },
         },
+        'pulse-dot': {
+          '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+          '50%': { opacity: '0.4', transform: 'scale(0.7)' },
+        },
+        'glow-pulse': {
+          '0%, 100%': { opacity: '0.6', transform: 'scale(1)' },
+          '50%': { opacity: '1', transform: 'scale(1.07)' },
+        },
+        'spin-slow': {
+          from: { transform: 'rotate(0)' },
+          to: { transform: 'rotate(360deg)' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+        'pulse-dot': 'pulse-dot 2s ease-in-out infinite',
+        'glow-pulse': 'glow-pulse 3s ease-in-out infinite',
+        'spin-slow': 'spin-slow 8s linear infinite',
       },
     },
   },
