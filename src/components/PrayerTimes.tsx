@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo } from 'react';
+import React, { useState, useEffect } from 'react';
 import { AladhanTimings } from '@/lib/aladhan';
 import { formatTime12 } from '@/lib/date-utils';
 import { cn } from '@/lib/utils';
@@ -18,19 +18,35 @@ const PRAYER_NAMES = [
   { key: "Isha", ar: "العشاء" },
 ] as const;
 
+type PrayerInfo = typeof PRAYER_NAMES[number];
+
 export const PrayerTimes: React.FC<PrayerTimesProps> = ({ timings }) => {
-  const nextPrayer = useMemo(() => {
-    const now = new Date();
-    const currentMins = now.getHours() * 60 + now.getMinutes();
+  const [nextPrayer, setNextPrayer] = useState<PrayerInfo | null>(null);
+
+  useEffect(() => {
+    const calculateNextPrayer = () => {
+      const now = new Date();
+      const currentMins = now.getHours() * 60 + now.getMinutes();
+      
+      let found: PrayerInfo | null = null;
+      for (const p of PRAYER_NAMES) {
+        if (p.key === 'Sunrise') continue;
+        const timeStr = timings[p.key as keyof AladhanTimings];
+        if (!timeStr) continue;
+        const [h, m] = timeStr.split(':').map(Number);
+        if (h * 60 + m > currentMins) {
+          found = p;
+          break;
+        }
+      }
+      setNextPrayer(found || PRAYER_NAMES[0]);
+    };
+
+    calculateNextPrayer();
     
-    for (const p of PRAYER_NAMES) {
-      if (p.key === 'Sunrise') continue;
-      const timeStr = timings[p.key as keyof AladhanTimings];
-      if (!timeStr) continue;
-      const [h, m] = timeStr.split(':').map(Number);
-      if (h * 60 + m > currentMins) return p;
-    }
-    return PRAYER_NAMES[0]; // Next day's Fajr
+    // Refresh every minute to keep "next prayer" accurate
+    const interval = setInterval(calculateNextPrayer, 60000);
+    return () => clearInterval(interval);
   }, [timings]);
 
   return (
